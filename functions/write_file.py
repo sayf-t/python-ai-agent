@@ -20,9 +20,6 @@ def write_file(working_directory, file_path, content):
         if os.path.exists(abs_file_path) and os.path.isdir(abs_file_path):
             return f'Error: Cannot write to "{file_path}" as it is a directory'
         
-        if os.path.exists(abs_file_path) and os.path.isfile(abs_file_path):
-            return f'Error: Cannot write to "{file_path}" as it already exists'
-        
         ensure_parent_directories(abs_file_path)
         with open(abs_file_path, 'w') as file:
             file.write(content)
