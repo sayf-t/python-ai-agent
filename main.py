@@ -134,19 +134,20 @@ def handle_function_calls(
     return True
 
 
-def display_final_response(response: types.GenerateContentResponse) -> None:
+def display_final_response(response: types.GenerateContentResponse, verbose: bool = False) -> None:
     """Display the final response from the agent."""
-    usage = response.usage_metadata
-    if usage:
-        print(f"Prompt tokens: {usage.prompt_token_count}")
-        print(f"Response tokens: {usage.candidates_token_count}")
-    
     if response.text:
-        print(f"Response: {response.text}")
+        print("Final response:")
+        print(response.text)
     else:
+        print("Final response:")
         print("No text response generated")
     
-    print("\n---\n")
+    if verbose:
+        usage = response.usage_metadata
+        if usage:
+            print(f"\nPrompt tokens: {usage.prompt_token_count}")
+            print(f"Response tokens: {usage.candidates_token_count}")
 
 
 def run_agent_iteration(
@@ -189,7 +190,7 @@ def main() -> None:
             if not has_function_calls:
                 # Agent has finished - no more function calls needed
                 # The model has a final response for the user
-                display_final_response(response)
+                display_final_response(response, verbose=args.verbose)
                 return  # Exit successfully
             
         except RuntimeError as e:
